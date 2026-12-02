@@ -60,12 +60,58 @@
         .active-section::after {
             width: 100%;
         }
+        /* Le decimos al navegador dónde está el archivo de la fuente */
+        @font-face {
+            font-family: 'DepartureMono';
+            src:
+                url('DepartureMono-1.500/DepartureMono-Regular.woff2') format('woff2'),
+                url('DepartureMono-1.500/DepartureMono-Regular.woff') format('woff');
+            font-weight: normal;
+            font-style: normal;
+        }
          nav, h1, h2, h3, .nav-link, #buscador-equipos, #carrito-header {
             font-family: 'DepartureMono', monospace;
+        }
+
+        /* Botón fijo para volver a la portada (mismo estilo que en video.html) */
+        .boton-volver {
+            position: fixed;
+            bottom: 20px;
+            left: 20px;
+            z-index: 40; /* por debajo de los modales (z-50) para no taparlos */
+            padding: 12px 22px;
+            background-color: rgba(255, 255, 255, 0.96);
+            color: #2563eb;
+            text-decoration: none;
+            font-family: 'DepartureMono', monospace;
+            font-weight: 700;
+            font-size: 1.15rem;
+            border: 1px solid #e5e7eb;
+            border-radius: 18px;
+            box-shadow: 0 8px 18px rgba(0, 0, 0, 0.12);
+            transition: all 0.3s ease;
+        }
+        .boton-volver:hover {
+            background-color: #ffffff;
+            color: #1d4ed8;
+            transform: translateY(-2px);
+            box-shadow: 0 10px 22px rgba(0, 0, 0, 0.16);
+        }
+        @media (max-width: 768px) {
+            .boton-volver {
+                bottom: 12px;
+                left: 12px;
+                padding: 10px 18px;
+                font-size: 0.95rem;
+                border-radius: 14px;
+            }
         }
     </style>
 </head>
 <body class="bg-gray-50 font-sans">
+    <!-- Botón para regresar a la portada del portfolio -->
+    <a href="https://boniyoa.github.io/portfolio/" class="boton-volver">← Volver</a>
+
     <!-- Header -->
     <header class="sticky top-0 z-50 bg-white shadow-md">
         <div class="container mx-auto px-4 py-4">
@@ -82,6 +128,7 @@
                 
                 <!-- Navegación -->
                 <nav class="flex space-x-1 md:space-x-6">
+                    <a href="https://boniyoa.github.io/portfolio/" class="nav-link px-2 py-1 text-gray-700 hover:text-blue-500 transition duration-300">← Portfolio</a>
                     <a href="#audio" class="nav-link px-2 py-1 text-gray-700 hover:text-blue-500 transition duration-300">Audio</a>
                     <a href="#video" class="nav-link px-2 py-1 text-gray-700 hover:text-blue-500 transition duration-300">Vídeo</a>
                     <a href="#emision" class="nav-link px-2 py-1 text-gray-700 hover:text-blue-500 transition duration-300">Emisión</a>
@@ -119,7 +166,7 @@
     <div id="contacto-modal" class="fixed inset-0 z-50 hidden bg-black bg-opacity-40 flex items-center justify-center">
         <div class="bg-white rounded-lg shadow-lg p-6 w-80 text-center">
             <p class="text-gray-700 text-sm mb-4">Si necesita atención personalizada para su evento audiovisual, nosotros le diseñamos el presupuesto. </p>
-            <p class="text-gray-700 text-sm">Póngase en contacto a través del nº de tfno <strong>+34 615202831</strong> o el email: <strong>jyyym@live.com</strong></p>
+            <p class="text-gray-700 text-sm">Póngase en contacto a través del nº de tfno <strong>+34 660 222 932</strong> o el email: <strong>boniyoacpm@gmail.com</strong></p>
             <button id="close-contacto-modal" class="mt-4 bg-blue-500 hover:bg-blue-600 text-white px-4 py-2 rounded-lg">Cerrar</button>
         </div>
     </div>
@@ -206,47 +253,6 @@
                     </div>
                 </div>
 
-                <!-- Riedel Bolero Stand Alone JORGE -->
-                <div class="equipment-card bg-white rounded-xl shadow-lg overflow-hidden border border-gray-200">
-                    <div class="h-48 bg-gray-100 flex items-center justify-center">
-                <!-- tienes q cambiar la foto y el alt -->
-                        <img src="./fotos/jorge/BOLEROA.jpg" alt="BOLERO" class="h-full object-contain"
-                             onmouseover="this.src='./fotos/jorge/BOLEROB.png'"
-                             onmouseout="this.src='./fotos/jorge/BOLEROA.jpg'">
-                    </div>
-                    <div class="p-6">
-                <!-- te toca cambiar el nombre del equipo (en el H3) con la descripción al principio para que funcione con el buscador -->
-                        <h3 class="text-xl font-bold text-gray-800 mb-2">Intercom Riedel Bolero Stand Alone</h3>
-                        <p class="text-gray-600 mb-4 text-justify">Sistema de intercomunicación inalámbrica profesional, plug-and-play, que incluye antena con licencia standalone, beltpack resistente con Bluetooth, micrófono y altavoz integrados, y comunicación clara tipo walkie-talkie. Se conecta por IP/AES67, soporta roaming, ofrecemos 10 petacas de transmisión. Ideal para entornos exigentes como conciertos, broadcast, retransmisiones deportivas...</p>
-                        <div class="flex justify-between items-center mt-auto">
-                <!-- cambia el precio aquí -->
-                            <span class="text-blue-600 font-bold">€160/día</span>
-                <!-- cambia el data-max-unidades a la cantidad máxima que tengas de ese equipo -->
-                            <button data-alquilar data-max-unidades="2" class="bg-blue-500 hover:bg-blue-600 text-white px-4 py-2 rounded-lg transition duration-300">
-                                <i class="fas fa-shopping-cart mr-2"></i> Alquilar
-                            </button>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- YAMAHA RIO JORGE  -->
-                <div class="equipment-card bg-white rounded-xl shadow-lg overflow-hidden border border-gray-200">
-                    <div class="h-48 bg-gray-100 flex items-center justify-center">
-                        <img src="./fotos/jorge/RIOA.jpg" alt="Yamaha RIO" class="h-full object-contain"
-                                    onmouseover="this.src='./fotos/jorge/RIOB.jpg'"
-                                    onmouseout="this.src='./fotos/jorge/RIOA.jpg'">
-                    </div>
-                    <div class="p-6">
-                        <h3 class="text-xl font-bold text-gray-800 mb-2">Stage Box Dante Yamaha RIO1608-D2</h3>
-                        <p class="text-gray-600 mb-4 text-justify"> Stage-box digital Dante de 16 entradas de micrófono/línea XLR (con phantom) y 8 salidas XLR analógicas, diseñado para restar carga de cableado en eventos. Ofrece conversión de alta fidelidad, baja latencia, fuentes duales redundantes y conectividad en cadena para máxima fiabilidad en conciertos y producción profesional </p>
-                        <div class="flex justify-between items-center mt-auto">
-                            <span class="text-blue-600 font-bold">€160/día</span>
-                            <button data-alquilar data-max-unidades="1" class="bg-blue-500 hover:bg-blue-600 text-white px-4 py-2 rounded-lg transition duration-300">
-                                <i class="fas fa-shopping-cart mr-2"></i> Alquilar
-                            </button>
-                        </div>
-                    </div>
-                </div>
                 <!-- Mezcladora Digital Behringer X32 Compact -->
                 <div class="equipment-card bg-white rounded-xl shadow-lg overflow-hidden border border-gray-200">
                     <div class="h-48 bg-gray-100 flex items-center justify-center">
@@ -267,24 +273,6 @@
                     </div>
                 </div>
 
-                <!-- Grabadora Portatil JORGE f-8n-pro-A -->
-                <div class="equipment-card bg-white rounded-xl shadow-lg overflow-hidden border border-gray-200">
-                    <div class="h-48 bg-gray-100 flex items-center justify-center">
-                        <img src="./fotos/jorge/zoom-f-8n-pro-A.webp" alt="Grabadora Portatil ZOOM F8N Pro" class="h-full object-contain"
-                                    onmouseover="this.src='./fotos/jorge/zoom-f-8n-pro-B.webp'"
-                                    onmouseout="this.src='./fotos/jorge/zoom-f-8n-pro-A.webp'">
-                    </div>
-                    <div class="p-6">
-                        <h3 class="text-xl font-bold text-gray-800 mb-2">Mezcladora Grabador Multipista Zoom F-8N Pro </h3>
-                        <p class="text-gray-600 mb-4 text-justify"> Grabadora y mezclador de campo multipista profesional: 8 entradas combo XLR/TRS, 10 pistas, grabación en 32 bits en coma flotante hasta 192 kHz, con Time Code preciso, alimentación versátil (pilas, DC o AC) y control remoto vía app móvil. Ideal para cine, entrevistas, música o documentales. </p>
-                        <div class="flex justify-between items-center mt-auto">
-                            <span class="text-blue-600 font-bold">€70/día</span>
-                            <button data-alquilar data-max-unidades="2" class="bg-blue-500 hover:bg-blue-600 text-white px-4 py-2 rounded-lg transition duration-300">
-                                <i class="fas fa-shopping-cart mr-2"></i> Alquilar
-                            </button>
-                        </div>
-                    </div>
-                </div>
 
                 <!-- PA Beringher Eurolive B112D -->
                 <div class="equipment-card bg-white rounded-xl shadow-lg overflow-hidden border border-gray-200">
@@ -299,31 +287,13 @@
                         <p class="text-gray-600 mb-4 text-justify">Altavoz autoamplificado de 1000 W con woofer de 12" y driver de 1,35" para agudos. Ligero, potente y fácil de usar, perfecto para sonorizar eventos pequeños y medianos con capacidad para 100 personas cada uno. Entradas XLR y jack, y salida para enlazar otro altavoz.</p>
                         <div class="flex justify-between items-center mt-auto">
                             <span class="text-blue-600 font-bold">€30/día</span>
-                            <button data-alquilar data-max-unidades="3" class="bg-blue-500 hover:bg-blue-600 text-white px-4 py-2 rounded-lg transition duration-300">
+                            <button data-alquilar data-max-unidades="2" class="bg-blue-500 hover:bg-blue-600 text-white px-4 py-2 rounded-lg transition duration-300">
                                 <i class="fas fa-shopping-cart mr-2"></i> Alquilar
                             </button>
                         </div>
                     </div>
                 </div>
 
-                <!-- PA DASN SCS15DH Receptor -->
-                <div class="equipment-card bg-white rounded-xl shadow-lg overflow-hidden border border-gray-200">
-                    <div class="h-48 bg-gray-100 flex items-center justify-center">
-                        <img src="./fotos/DASN.png" alt="PA DASN SCS15DH Receptor" class="h-full object-contain"
-                                    onmouseover="this.src='./fotos/DASNfront.jpg'"
-                                    onmouseout="this.src='./fotos/DASN.png'">
-                    </div>
-                    <div class="p-6">
-                        <h3 class="text-xl font-bold text-gray-800 mb-2">PA DASN SCS15DH </h3>
-                        <p class="text-gray-600 mb-4 text-justify">Sistema de sonido profesional con receptor de 15" y 1000W de potencia y conexión bluetooth. Mayor capacidad de respuesta y calidad de sonido en eventos.</p>
-                        <div class="flex justify-between items-center mt-auto">
-                            <span class="text-blue-600 font-bold">€60/día</span>
-                            <button data-alquilar data-max-unidades="1" class="bg-blue-500 hover:bg-blue-600 text-white px-4 py-2 rounded-lg transition duration-300">
-                                <i class="fas fa-shopping-cart mr-2"></i> Alquilar
-                            </button>
-                        </div>
-                    </div>
-                </div>
 
                 <!-- Receptor Shure SLXD4D H56 -->
                 <div class="equipment-card bg-white rounded-xl shadow-lg overflow-hidden border border-gray-200">
@@ -382,176 +352,6 @@
                     </div>
                 </div>
 
-                <!-- receptor SLXD4D shure jorge -->
-                <div class="equipment-card bg-white rounded-xl shadow-lg overflow-hidden border border-gray-200">
-                    <div class="h-48 bg-gray-100 flex items-center justify-center">
-                <!-- tienes q cambiar la foto y el alt -->
-                        <img src="./fotos/jorge/ur4da.jpg" alt="shure ur4da" class="h-full object-contain"
-                             onmouseover="this.src='./fotos/jorge/ur4db.jpg'"
-                             onmouseout="this.src='./fotos/jorge/ur4da.jpg'">
-                    </div>
-                    <div class="p-6">
-                <!-- te toca cambiar el nombre del equipo (en el H3) con la descripción al principio para que funcione con el buscador -->
-                        <h3 class="text-xl font-bold text-gray-800 mb-2">Receptor Shure UR4D</h3>
-                        <p class="text-gray-600 mb-4 text-justify">Receptor inalámbrico de doble canal en rack 19" que permite recibir señales de micrófonos y petacas Shure UHF‑R. Ofrece control digital de frecuencias, sincronización por infrarrojos, antenas integradas y fiabilidad profesional en entornos con múltiples sistemas inalámbricos activos. Ideal para instalaciones fijas, conciertos o grabaciones móviles.</p>
-                        <div class="flex justify-between items-center mt-auto">
-                <!-- cambia el precio aquí -->
-                            <span class="text-blue-600 font-bold">€50/día</span>
-                <!-- cambia el data-max-unidades a la cantidad máxima que tengas de ese equipo -->
-                            <button data-alquilar data-max-unidades="3" class="bg-blue-500 hover:bg-blue-600 text-white px-4 py-2 rounded-lg transition duration-300">
-                                <i class="fas fa-shopping-cart mr-2"></i> Alquilar
-                            </button>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- Shure UR1 Wireless Bodypack JORGE -->
-                <div class="equipment-card bg-white rounded-xl shadow-lg overflow-hidden border border-gray-200">
-                    <div class="h-48 bg-gray-100 flex items-center justify-center">
-                <!-- tienes q cambiar la foto y el alt -->
-                        <img src="./fotos/jorge/UR1A.jpg" alt="Shure UHF-R UR1" class="h-full object-contain"
-                             onmouseover="this.src='./fotos/jorge/UR1b.jpg'"
-                             onmouseout="this.src='./fotos/jorge/UR1A.jpg'">
-                    </div>
-                    <div class="p-6">
-                <!-- te toca cambiar el nombre del equipo (en el H3) con la descripción al principio para que funcione con el buscador -->
-                        <h3 class="text-xl font-bold text-gray-800 mb-2">Shure UHF-R UR1 Wireless Bodypack</h3>
-                        <p class="text-gray-600 mb-4 text-justify">Transmisor de petaca compacto y ligero para sistemas inalámbricos Shure UHF. Permite conectar micrófonos de solapa, diadema o instrumentos, con control de ganancia y alimentación mediante pilas AA. Construcción robusta, fiabilidad de señal y fácil manejo para cualquier despliegue profesional.</p>
-                        <div class="flex justify-between items-center mt-auto">
-                <!-- cambia el precio aquí -->
-                            <span class="text-blue-600 font-bold">€20/día</span>
-                <!-- cambia el data-max-unidades a la cantidad máxima que tengas de ese equipo -->
-                            <button data-alquilar data-max-unidades="6" class="bg-blue-500 hover:bg-blue-600 text-white px-4 py-2 rounded-lg transition duration-300">
-                                <i class="fas fa-shopping-cart mr-2"></i> Alquilar
-                            </button>
-                        </div>
-                    </div>
-                </div>
-                <!-- palas y booster jorge -->
-                <div class="equipment-card bg-white rounded-xl shadow-lg overflow-hidden border border-gray-200">
-                    <div class="h-48 bg-gray-100 flex items-center justify-center">
-                <!-- tienes q cambiar la foto y el alt -->
-                        <img src="./fotos/jorge/PALABOOSTERB.jpg" alt="Palas Sennheiser" class="h-full object-contain"
-                             onmouseover="this.src='./fotos/jorge/PALABOOSTERA.jpg'"
-                             onmouseout="this.src='./fotos/jorge/PALABOOSTERB.jpg'">
-                    </div>
-                    <div class="p-6">
-                <!-- te toca cambiar el nombre del equipo (en el H3) con la descripción al principio para que funcione con el buscador -->
-                        <h3 class="text-xl font-bold text-gray-800 mb-2">Sistema de Distribución RF Sennheiser</h3>
-                        <p class="text-gray-600 mb-4 text-justify">Antenas activas de alta ganancia que mejoran la recepción de sistemas inalámbricos, reduciendo interferencias y aumentando la estabilidad de la señal. Diseñadas para optimizar el alcance en entornos con mucho tráfico de radiofrecuencia, ofrecen control de nivel de ganancia y fácil integración con sistemas inalámbricos profesionales de Sennheiser.Disponemos de dos Boosters de antenas Sennheiser y un conjunto de tres palas dos direccionales y una omnidireccional. </p>
-                        <div class="flex justify-between items-center mt-auto">
-                <!-- cambia el precio aquí -->
-                            <span class="text-blue-600 font-bold">€45/día</span>
-                <!-- cambia el data-max-unidades a la cantidad máxima que tengas de ese equipo -->
-                            <button data-alquilar data-max-unidades="3" class="bg-blue-500 hover:bg-blue-600 text-white px-4 py-2 rounded-lg transition duration-300">
-                                <i class="fas fa-shopping-cart mr-2"></i> Alquilar
-                            </button>
-                        </div>
-                    </div>
-                </div>
-                <!-- SENNHEISER EW 100 G3 JORGE  -->
-                <div class="equipment-card bg-white rounded-xl shadow-lg overflow-hidden border border-gray-200">
-                    <div class="h-48 bg-gray-100 flex items-center justify-center">
-                        <img src="./fotos/jorge/SENEW100A.jpg" alt="SENNHEISER EW 100 G3" class="h-full object-contain"
-                                    onmouseover="this.src='./fotos/jorge/SENEW100B.jpg'"
-                                    onmouseout="this.src='./fotos/jorge/SENEW100A.jpg'">
-                    </div>
-                    <div class="p-6">
-                        <h3 class="text-xl font-bold text-gray-800 mb-2">Micrófono Petaca Inalámbrico Sennheiser EW 100 G3</h3>
-                        <p class="text-gray-600 mb-4 text-justify"> Sistema inalámbrico profesional que incluye emisores, receptor y micrófono de solapa. Ofrece hasta 12 canales programables, sincronización rápida, autonomía de aproximadamente 8 horas y excelente calidad de audio para entrevistas, presentaciones y reportajes. banda de frecuencias B-Band: 626 – 668 MHz </p>
-                        <div class="flex justify-between items-center mt-auto">
-                            <span class="text-blue-600 font-bold">€40/día</span>
-                            <button data-alquilar data-max-unidades="6" class="bg-blue-500 hover:bg-blue-600 text-white px-4 py-2 rounded-lg transition duration-300">
-                                <i class="fas fa-shopping-cart mr-2"></i> Alquilar
-                            </button>
-                        </div>
-                    </div>
-                </div>
-                <!-- SENNHEISER diadema me3 JORGE  -->
-                <div class="equipment-card bg-white rounded-xl shadow-lg overflow-hidden border border-gray-200">
-                    <div class="h-48 bg-gray-100 flex items-center justify-center">
-                        <img src="./fotos/jorge/ME3A.jpg" alt="SENNHEISER ME3" class="h-full object-contain"
-                                    onmouseover="this.src='./fotos/jorge/ME3B.jpg'"
-                                    onmouseout="this.src='./fotos/jorge/ME3A.jpg'">
-                    </div>
-                    <div class="p-6">
-                        <h3 class="text-xl font-bold text-gray-800 mb-2">Micrófono Diadema Sennheiser ME3</h3>
-                        <p class="text-gray-600 mb-4 text-justify"> Micrófono de diadema cardioide de alta calidad, confortable y ligero, excelente para captar voz con claridad en presentaciones, actuaciones o eventos. Compatible con transmisores inalámbricos EW, XSW y D1, y perfecto para uso profesional en escenarios. </p>
-                        <div class="flex justify-between items-center mt-auto">
-                            <span class="text-blue-600 font-bold">€20/día</span>
-                            <button data-alquilar data-max-unidades="9" class="bg-blue-500 hover:bg-blue-600 text-white px-4 py-2 rounded-lg transition duration-300">
-                                <i class="fas fa-shopping-cart mr-2"></i> Alquilar
-                            </button>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- Sennheiser mke2gold jorge -->
-                <div class="equipment-card bg-white rounded-xl shadow-lg overflow-hidden border border-gray-200">
-                    <div class="h-48 bg-gray-100 flex items-center justify-center">
-                <!-- tienes q cambiar la foto y el alt -->
-                        <img src="./fotos/jorge/mke2goldB.webp" alt="SENHEISER mke2gold" class="h-full object-contain"
-                             onmouseover="this.src='./fotos/jorge/mke2goldA.webp'"
-                             onmouseout="this.src='./fotos/jorge/mke2goldB.webp'">
-                    </div>
-                    <div class="p-6">
-                <!-- te toca cambiar el nombre del equipo (en el H3) con la descripción al principio para que funcione con el buscador -->
-                        <h3 class="text-xl font-bold text-gray-800 mb-2">Micrófono de Solapa Sennheiser MKE 2 Gold</h3>
-                        <p class="text-gray-600 mb-4 text-justify">Micrófono de solapa profesional, ultraportátil y resistente al sudor gracias a su tecnología “Umbrella Diaphragm™”. Capta voz de forma nítida y natural, con amplio rango de frecuencia (20 Hz–20 kHz) y una construcción robusta ideal para eventos, conciertos, retransmisiones deportivas, broadcast TV y vídeo institucional.</p>
-                        <div class="flex justify-between items-center mt-auto">
-                <!-- cambia el precio aquí -->
-                            <span class="text-blue-600 font-bold">€20/día</span>
-                <!-- cambia el data-max-unidades a la cantidad máxima que tengas de ese equipo -->
-                            <button data-alquilar data-max-unidades="6" class="bg-blue-500 hover:bg-blue-600 text-white px-4 py-2 rounded-lg transition duration-300">
-                                <i class="fas fa-shopping-cart mr-2"></i> Alquilar
-                            </button>
-                        </div>
-                    </div>
-                </div>
-                
-                <!-- solapa iman sennheiser MKE 40 jorge -->
-                <div class="equipment-card bg-white rounded-xl shadow-lg overflow-hidden border border-gray-200">
-                    <div class="h-48 bg-gray-100 flex items-center justify-center">
-                <!-- tienes q cambiar la foto y el alt -->
-                        <img src="./fotos/jorge/mk40A.jpg" alt="sennheiser MKE 40" class="h-full object-contain"
-                             onmouseover="this.src='./fotos/jorge/mk40b.jpg'"
-                             onmouseout="this.src='./fotos/jorge/mk40A.jpg'">
-                    </div>
-                    <div class="p-6">
-                <!-- te toca cambiar el nombre del equipo (en el H3) con la descripción al principio para que funcione con el buscador -->
-                        <h3 class="text-xl font-bold text-gray-800 mb-2">Micrófono de Imán Sennheiser MKE 40</h3>
-                        <p class="text-gray-600 mb-4 text-justify">Micrófono de solapa cardioide profesional con excelente ganancia y rechazo de retroalimentación. Ofrece gran claridad de voz y bajo nivel de ruido ambiente. Compatible con transmisores Evolution Wireless (EW), ideal para conferencias, eventos, retransmisiones deportivas, broadcast TV e institucional.</p>
-                        <div class="flex justify-between items-center mt-auto">
-                <!-- cambia el precio aquí -->
-                            <span class="text-blue-600 font-bold">€10/día</span>
-                <!-- cambia el data-max-unidades a la cantidad máxima que tengas de ese equipo -->
-                            <button data-alquilar data-max-unidades="5" class="bg-blue-500 hover:bg-blue-600 text-white px-4 py-2 rounded-lg transition duration-300">
-                                <i class="fas fa-shopping-cart mr-2"></i> Alquilar
-                            </button>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- SENNHEISER mano 100 G3 JORGE  -->
-                <div class="equipment-card bg-white rounded-xl shadow-lg overflow-hidden border border-gray-200">
-                    <div class="h-48 bg-gray-100 flex items-center justify-center">
-                        <img src="./fotos/jorge/SKMA.jpg" alt="Sennheiser SKM 100-865 G3
-                        " class="h-full object-contain"
-                                    onmouseover="this.src='./fotos/jorge/SKMB.jpg'"
-                                    onmouseout="this.src='./fotos/jorge/SKMA.jpg'">
-                    </div>
-                    <div class="p-6">
-                        <h3 class="text-xl font-bold text-gray-800 mb-2">Micrófono de Mano Inalámbrico Sennheiser SKM 100-865 G3</h3>
-                        <p class="text-gray-600 mb-4 text-justify"> Sistema inalámbrico profesional de mano que incluye micrófono dinámico (E835), transmisor SK100 G3 y receptor EK100 G3. Ofrece hasta 1 680 frecuencias sintonizables y sincronización infrarroja rápida, con excelente calidad de audio, fácil manejo y estabilidad en entornos ENG, entrevistas y eventos en vivo. B-Band: 626 – 668</p>
-                        <div class="flex justify-between items-center mt-auto">
-                            <span class="text-blue-600 font-bold">€40/día</span>
-                            <button data-alquilar data-max-unidades="3" class="bg-blue-500 hover:bg-blue-600 text-white px-4 py-2 rounded-lg transition duration-300">
-                                <i class="fas fa-shopping-cart mr-2"></i> Alquilar
-                            </button>
-                        </div>
-                    </div>
-                </div>
-                
                 <!-- Micrófono Petaca AKG PT 45 -->
                 <div class="equipment-card bg-white rounded-xl shadow-lg overflow-hidden border border-gray-200">
                     <div class="h-48 bg-gray-100 flex items-center justify-center">
@@ -572,24 +372,6 @@
                 </div>
 
                
-                <!-- micrófono de cañon JORGE SENHEISER MKH 416 -->
-                <div class="equipment-card bg-white rounded-xl shadow-lg overflow-hidden border border-gray-200">
-                    <div class="h-48 bg-gray-100 flex items-center justify-center">
-                        <img src="./fotos/jorge/senA.jpg" alt="Micrófono de Cañon senheiser mkh416" class="h-full object-contain"
-                                    onmouseover="this.src='./fotos/jorge/senB.webp'"
-                                    onmouseout="this.src='./fotos/jorge/senA.jpg'">
-                    </div>
-                    <div class="p-6">
-                        <h3 class="text-xl font-bold text-gray-800 mb-2">Micrófono de Cañon Senheiser MKH416</h3>
-                        <p class="text-gray-600 mb-4 text-justify">Micrófono de captación cinematográfico formato shotgun de condensador RF, altamente direccional (supercardioide), espectro de captación completo (20hz a 20khz), bajo ruido inherente y resistencia a condiciones meteorológicas adversas. Perfecto para grabar diálogos en exteriores, cine y emisiones profesionales. </p>
-                        <div class="flex justify-between items-center mt-auto">
-                            <span class="text-blue-600 font-bold">€65/día</span>
-                            <button data-alquilar data-max-unidades="6" class="bg-blue-500 hover:bg-blue-600 text-white px-4 py-2 rounded-lg transition duration-300">
-                                <i class="fas fa-shopping-cart mr-2"></i> Alquilar
-                            </button>
-                        </div>
-                    </div>
-                </div>
                 <!-- Micrófono de Cañon RODE NTG3 -->
                 <div class="equipment-card bg-white rounded-xl shadow-lg overflow-hidden border border-gray-200">
                     <div class="h-48 bg-gray-100 flex items-center justify-center">
@@ -648,28 +430,6 @@
                     </div>
                 </div>
                 
-                <!-- micro percusion Sennheiser e 904-->
-                <div class="equipment-card bg-white rounded-xl shadow-lg overflow-hidden border border-gray-200">
-                    <div class="h-48 bg-gray-100 flex items-center justify-center">
-                <!-- tienes q cambiar la foto y el alt -->
-                        <img src="./fotos/jorge/E904.jpg" alt="Senhheiser E904" class="h-full object-contain"
-                             onmouseover="this.src='./fotos/jorge/E904B.jpg'"
-                             onmouseout="this.src='./fotos/jorge/E904.jpg'">
-                    </div>
-                    <div class="p-6">
-                <!-- te toca cambiar el nombre del equipo (en el H3) con la descripción al principio para que funcione con el buscador -->
-                        <h3 class="text-xl font-bold text-gray-800 mb-2">Micrófono de Percusión Sennheiser E 904</h3>
-                        <p class="text-gray-600 mb-4 text-justify">Micrófono dinámico compacto, diseñado especialmente para batería y percusión. Ofrece gran presión sonora, sonido definido en cajas y toms, y un clip integrado que permite montaje rápido y seguro en cualquier aro de tambor. Construcción robusta para soportar uso intensivo en directo o grabación.</p>
-                        <div class="flex justify-between items-center mt-auto">
-                <!-- cambia el precio aquí -->
-                            <span class="text-blue-600 font-bold">€30/día</span>
-                <!-- cambia el data-max-unidades a la cantidad máxima que tengas de ese equipo -->
-                            <button data-alquilar data-max-unidades="4" class="bg-blue-500 hover:bg-blue-600 text-white px-4 py-2 rounded-lg transition duration-300">
-                                <i class="fas fa-shopping-cart mr-2"></i> Alquilar
-                            </button>
-                        </div>
-                    </div>
-                </div>
                  <!-- Grabadora Portatil ZOOM H4N Pro -->
                  <div class="equipment-card bg-white rounded-xl shadow-lg overflow-hidden border border-gray-200">
                     <div class="h-48 bg-gray-100 flex items-center justify-center">
@@ -689,97 +449,6 @@
                     </div>
                 </div>
 
-                <!-- Cascos Inalambricos Sony wh1000-xm5 -->
-                <div class="equipment-card bg-white rounded-xl shadow-lg overflow-hidden border border-gray-200">
-                    <div class="h-48 bg-gray-100 flex items-center justify-center">
-                <!-- tienes q cambiar la foto y el alt -->
-                        <img src="./fotos/jorge/xm5a.jpg" alt="Sony wh1000-xm5" class="h-full object-contain"
-                             onmouseover="this.src='./fotos/jorge/xm5b.jpg'"
-                             onmouseout="this.src='./fotos/jorge/xm5a.jpg'">
-                    </div>
-                    <div class="p-6">
-                <!-- te toca cambiar el nombre del equipo (en el H3) con la descripción al principio para que funcione con el buscador -->
-                        <h3 class="text-xl font-bold text-gray-800 mb-2">Auriculares Inalámbricos SONY WH1000-XM5</h3>
-                        <p class="text-gray-600 mb-4 text-justify">Auriculares inalámbricos circumaurales con cancelación activa de ruido líder en el mercado, hasta 30 h de autonomía con ANC activado (40 h sin), calidad de sonido Hi-Res (LDAC) y micrófonos con IA para una intercomunicación nítida. Su ergonomía y adaptabilidad destacan para largas sesiones de uso en trabajo.</p>
-                        <div class="flex justify-between items-center mt-auto">
-                <!-- cambia el precio aquí -->
-                            <span class="text-blue-600 font-bold">€90/día</span>
-                <!-- cambia el data-max-unidades a la cantidad máxima que tengas de ese equipo -->
-                            <button data-alquilar data-max-unidades="2" class="bg-blue-500 hover:bg-blue-600 text-white px-4 py-2 rounded-lg transition duration-300">
-                                <i class="fas fa-shopping-cart mr-2"></i> Alquilar
-                            </button>
-                        </div>
-                    </div>
-                </div>
-
-                                <!-- Cascos Inalambricos Sony wh1000-xm4 -->
-                                <div class="equipment-card bg-white rounded-xl shadow-lg overflow-hidden border border-gray-200">
-                                    <div class="h-48 bg-gray-100 flex items-center justify-center">
-                                <!-- tienes q cambiar la foto y el alt -->
-                                        <img src="./fotos/jorge/xm4a.jpg" alt="Sony wh1000-xm4" class="h-full object-contain"
-                                             onmouseover="this.src='./fotos/jorge/xm4b.jpg'"
-                                             onmouseout="this.src='./fotos/jorge/xm4a.jpg'">
-                                    </div>
-                                    <div class="p-6">
-                                <!-- te toca cambiar el nombre del equipo (en el H3) con la descripción al principio para que funcione con el buscador -->
-                                        <h3 class="text-xl font-bold text-gray-800 mb-2">Auriculares Inalámbricos SONY WH1000-XM4</h3>
-                                        <p class="text-gray-600 mb-4 text-justify">Auriculares inalámbricos de alta gama con cancelación activa de ruido líder del sector, hasta 30 horas de batería, sonido Hi-Res (LDAC), y reconocimiento de voz inteligente. Perfectos para largas sesiones, videollamadas o entornos urbanos, ofrecen comodidad, claridad y experiencia auditiva premium.</p>
-                                        <div class="flex justify-between items-center mt-auto">
-                                <!-- cambia el precio aquí -->
-                                            <span class="text-blue-600 font-bold">€80/día</span>
-                                <!-- cambia el data-max-unidades a la cantidad máxima que tengas de ese equipo -->
-                                            <button data-alquilar data-max-unidades="1" class="bg-blue-500 hover:bg-blue-600 text-white px-4 py-2 rounded-lg transition duration-300">
-                                                <i class="fas fa-shopping-cart mr-2"></i> Alquilar
-                                            </button>
-                                        </div>
-                                    </div>
-                                </div>
-                <!-- cascos auditechnica Jorge -->
-                <div class="equipment-card bg-white rounded-xl shadow-lg overflow-hidden border border-gray-200">
-                    <div class="h-48 bg-gray-100 flex items-center justify-center">
-                        <!-- tienes q cambiar la foto y el alt -->
-                        <img src="./fotos/jorge/audiotechA.webp" alt="Audiotechnica" class="h-full object-contain"
-                             onmouseover="this.src='./fotos/jorge/audiotechB.webp'"
-                             onmouseout="this.src='./fotos/jorge/audiotechA.webp'">
-                    </div>
-                    <div class="p-6">
-                         <!-- te toca cambiar el nombre del equipo (en el H3) con la descripción al principio para que funcione con el buscador -->
-                        <h3 class="text-xl font-bold text-gray-800 mb-2">Auriculares Audio-Technica ATH-M50x
-                        </h3>
-                        <p class="text-gray-600 mb-4 text-justify">Auriculares cerrados de alta calidad para estudio y monitorización: transductores de 45 mm que ofrecen graves profundos, medios claros y agudos detallados. Diseñados para comodidad prolongada —diadema acolchada, almohadillas suaves— y cables desmontables. Excelente para grabaciones, mezcla, sesiones largas y DJ.</p>
-                        <div class="flex justify-between items-center mt-auto">
-                <!-- cambia el precio aquí -->
-                            <span class="text-blue-600 font-bold">€20/día</span>
-                <!-- cambia el data-max-unidades a la cantidad máxima que tengas de ese equipo -->
-                            <button data-alquilar data-max-unidades="2" class="bg-blue-500 hover:bg-blue-600 text-white px-4 py-2 rounded-lg transition duration-300">
-                                <i class="fas fa-shopping-cart mr-2"></i> Alquilar
-                            </button>
-                        </div>
-                    </div>
-                </div>
-                <!-- Auriculares KZ ZS10 PRO X Jorge -->
-                <div class="equipment-card bg-white rounded-xl shadow-lg overflow-hidden border border-gray-200">
-                    <div class="h-48 bg-gray-100 flex items-center justify-center">
-                <!-- tienes q cambiar la foto y el alt -->
-                        <img src="./fotos/jorge/kza.jpg" alt="kz cs10" class="h-full object-contain"
-                             onmouseover="this.src='./fotos/jorge/kzb.jpg'"
-                             onmouseout="this.src='./fotos/jorge/kza.jpg'">
-                    </div>
-                    <div class="p-6">
-                <!-- te toca cambiar el nombre del equipo (en el H3) con la descripción al principio para que funcione con el buscador -->
-                        <h3 class="text-xl font-bold text-gray-800 mb-2">Auriculares Deportivos KZ ZS10 Pro</h3>
-                        <p class="text-gray-600 mb-4 text-justify">auriculares internos híbridos de Metal de graves HIFI, auriculares deportivos con cancelación de ruido, ideales para garantizar la comunicación interna del equipo técnico en ambientes con excesiva carga de ruido ambiente.</p>
-                        <div class="flex justify-between items-center mt-auto">
-                <!-- cambia el precio aquí -->
-                            <span class="text-blue-600 font-bold">€4/día</span>
-                <!-- cambia el data-max-unidades a la cantidad máxima que tengas de ese equipo -->
-                            <button data-alquilar data-max-unidades="10" class="bg-blue-500 hover:bg-blue-600 text-white px-4 py-2 rounded-lg transition duration-300">
-                                <i class="fas fa-shopping-cart mr-2"></i> Alquilar
-                            </button>
-                        </div>
-                    </div>
-                </div>
-                
                 
                 <!-- Ecualizador de Estudio Válvulas Klark Teknik EQP-KT -->
                 <div class="equipment-card bg-white rounded-xl shadow-lg overflow-hidden border border-gray-200">
@@ -862,29 +531,6 @@
                     </div>
                 </div>
 
-                <!-- Proyector Panasonic -->
-                <div class="equipment-card bg-white rounded-xl shadow-lg overflow-hidden border border-gray-200">
-                    <div class="h-48 bg-gray-100 flex items-center justify-center">
-                        <!-- tienes q cambiar la foto y el alt -->
-                        <img src="./fotos/jorge/PANAA.jpg" alt="Proyector 5000 Lumens" class="h-full object-contain"
-                             onmouseover="this.src='./fotos/jorge/PANAB.jpg'"
-                             onmouseout="this.src='./fotos/jorge/PANAA.jpg'">
-                    </div>
-                    <div class="p-6">
-                        <!-- te toca cambiar el nombre del equipo (en el H3) con la descripción al principio para que funcione con el buscador -->
-                        <h3 class="text-xl font-bold text-gray-800 mb-2">Proyector Panasonic 5000 Lumens</h3>
-                        <p class="text-gray-600 mb-4 text-justify">Proyector láser profesional de 5.200 lúmenes (WUXGA), ideal para salas luminosas. Ligero y compacto (~6,5 kg), con zoom óptico 1,6×, corrección de pantalla en 6 puntos y óptica que permite ajustes horizontales y verticales. Perfecto para presentaciones, eventos corporativos o conferencias donde se requiere calidad y versatilidad.</p>
-                        <div class="flex justify-between items-center mt-auto">
-                            <!-- cambia el precio aquí -->
-                            <span class="text-blue-600 font-bold">€35/día</span>
-                            <!-- cambia el data-max-unidades a la cantidad máxima que tengas de ese equipo -->
-                            <button data-alquilar data-max-unidades="2" class="bg-blue-500 hover:bg-blue-600 text-white px-4 py-2 rounded-lg transition duration-300">
-                                <i class="fas fa-shopping-cart mr-2"></i> Alquilar
-                            </button>
-                        </div>
-                    </div>
-                </div>
-
                 
                 <!-- Cámara Broadcast Blackmagic Pocket Cinema Camera 4K -->
                 <div class="equipment-card bg-white rounded-xl shadow-lg overflow-hidden border border-gray-200">
@@ -943,51 +589,25 @@
                     </div>
                 </div>
 
-                <!-- Sony Alpha zv e10 -->
+                 <!-- Viltrox Optica Cine 33mm T1.5 -->
                 <div class="equipment-card bg-white rounded-xl shadow-lg overflow-hidden border border-gray-200">
                     <div class="h-48 bg-gray-100 flex items-center justify-center">
-                        <!-- tienes q cambiar la foto y el alt -->
-                        <img src="./fotos/jorge/zva.jpg" alt="Sony Alpha zv e10" class="h-full object-contain"
-                             onmouseover="this.src='./fotos/jorge/zvb.jpg'"
-                             onmouseout="this.src='./fotos/jorge/zva.jpg'">
+                        <img src="./fotos/video/33A.webp" alt="Viltrox Optica Cine 33mm T1.5" class="h-full object-contain"
+                             onmouseover="this.src='./fotos/video/33B.webp'"
+                             onmouseout="this.src='./fotos/video/33A.webp'">
                     </div>
                     <div class="p-6">
-                        <!-- te toca cambiar el nombre del equipo (en el H3) con la descripción al principio para que funcione con el buscador -->
-                        <h3 class="text-xl font-bold text-gray-800 mb-2">Cámara Sony Alpha ZV </h3>
-                        <p class="text-gray-600 mb-4 text-justify">Sensor APS-C de 24 MP, 4K hasta 30 fps, pantalla táctil abatible, micrófono direccional integrado y enfoque rápido con seguimiento ocular. Compacta y versátil para grabar vblogs, streams o vídeos de redes sociales con imagen nítida y colores vivos.</p>
+                        <h3 class="text-xl font-bold text-gray-800 mb-2">Viltrox 33mm T1.5</h3>
+                        <p class="text-gray-600 mb-4 text-justify">Objetivo de cine manual con apertura ultra rápida T1.5, montura MFT, anillos de enfoque e iris estilo cine (0.8 MOD), iris de 14 hojas para bokeh suave, recubrimientos multicapa y construcción metálica resistente. Ideal para grabar con poca luz y tener control de profundidad de campo limpio y cinematográfico.</p>
                         <div class="flex justify-between items-center mt-auto">
-                            <!-- cambia el precio aquí -->
-                            <span class="text-blue-600 font-bold">€100/día</span>
-                            <!-- cambia el data-max-unidades a la cantidad máxima que tengas de ese equipo -->
-                            <button data-alquilar data-max-unidades="3" class="bg-blue-500 hover:bg-blue-600 text-white px-4 py-2 rounded-lg transition duration-300">
+                            <span class="text-blue-600 font-bold">€35/día</span>
+                            <button data-alquilar data-max-unidades="1" class="bg-blue-500 hover:bg-blue-600 text-white px-4 py-2 rounded-lg transition duration-300">
                                 <i class="fas fa-shopping-cart mr-2"></i> Alquilar
                             </button>
                         </div>
                     </div>
                 </div>
 
-                <!-- Arlo Ultra Jorge -->
-                <div class="equipment-card bg-white rounded-xl shadow-lg overflow-hidden border border-gray-200">
-                    <div class="h-48 bg-gray-100 flex items-center justify-center">
-                        <!-- tienes q cambiar la foto y el alt -->
-                        <img src="./fotos/jorge/arloa.jpg" alt="LOREM" class="h-full object-contain"
-                             onmouseover="this.src='./fotos/jorge/arlob.jpg'"
-                             onmouseout="this.src='./fotos/jorge/arloa.jpg'">
-                    </div>
-                    <div class="p-6">
-                        <!-- te toca cambiar el nombre del equipo (en el H3) con la descripción al principio para que funcione con el buscador -->
-                        <h3 class="text-xl font-bold text-gray-800 mb-2">Cámara de Seguridad Arlo Ultra</h3>
-                        <p class="text-gray-600 mb-4 text-justify">Cámara de seguridad 4K inalámbrica, ideal para grabar en alta definición tanto de día como de noche. Gracias a su conectividad en la nube y a la posibilidad de programar capturas periódicas, es ideal para planificar secuencias de time-lapse, mostrando en pocos segundos procesos largos como montajes, reformas o cambios en exteriores.</p>
-                        <div class="flex justify-between items-center mt-auto">
-                            <!-- cambia el precio aquí -->
-                            <span class="text-blue-600 font-bold">€25/día</span>
-                            <!-- cambia el data-max-unidades a la cantidad máxima que tengas de ese equipo -->
-                            <button data-alquilar data-max-unidades="4" class="bg-blue-500 hover:bg-blue-600 text-white px-4 py-2 rounded-lg transition duration-300">
-                                <i class="fas fa-shopping-cart mr-2"></i> Alquilar
-                            </button>
-                        </div>
-                    </div>
-                </div>
                 <!--  Gymbal Zhiyun Crane 2  -->
                 <div class="equipment-card bg-white rounded-xl shadow-lg overflow-hidden border border-gray-200">
                     <div class="h-48 bg-gray-100 flex items-center justify-center">
